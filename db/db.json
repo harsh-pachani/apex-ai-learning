@@ -1,0 +1,44 @@
+{
+    "customer": {
+        "id": "CUST-1001",
+        "name": "Harsh Patel",
+        "phone": "+91XXXXXXXXXX"
+    },
+    "vehicle": {
+        "registrationNumber": "GJ01AB1234",
+        "make": "Honda",
+        "model": "City",
+        "year": 2022,
+        "currentMileage": 42000
+    },
+    "appointments": {
+        "lastVisit": "2026-01-15",
+        "missedAppointments": 1,
+        "upcomingAppointment": null
+    },
+    "serviceHistory": [
+        {
+            "serviceDate": "2026-01-15",
+            "invoiceNumber": "INV-1001",
+            "invoiceAmount": 6500,
+            "services": [
+                "Oil Change",
+                "Brake Inspection"
+            ]
+        },
+        {
+            "serviceDate": "2025-08-10",
+            "invoiceNumber": "INV-0821",
+            "invoiceAmount": 4200,
+            "services": [
+                "Wheel Alignment",
+                "Tire Rotation"
+            ]
+        }
+    ],
+    "invoiceStats": {
+        "totalInvoices": 8,
+        "lifetimeSpend": 52000,
+        "averageInvoiceValue": 6500
+    }
+}
