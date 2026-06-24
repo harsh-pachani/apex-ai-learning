@@ -1,9 +1,9 @@
 import { Router } from "express";
 const router = Router();
 import { explainCustomerSummary } from "../services/ai.service.js";
-// import { validateInvoiceExplanation } from "../schemas/invoiceExplaination.schema.js";
+import { validateCustomerSummaryInput } from "../schemas/customerSummary.schema.js";
 
-router.post("/customer-summary", validateInvoiceExplanation, async (req, res) => {
+router.post("/customer-summary", validateCustomerSummaryInput, async (req, res) => {
     try {
         const customerSummary = req.body;
         console.log("Received explanation for customerSummary:", customerSummary);

@@ -90,6 +90,8 @@ export async function explainInvoice(invoice) {
     return result.data;
 }
 
+import { CustomerSummaryOutputSchema } from "../schemas/customerSummary.schema.js";
+
 export async function explainCustomerSummary(summary) {
     const response = await ollama.chat({
         model: "llama3.2",
@@ -100,17 +102,19 @@ export async function explainCustomerSummary(summary) {
             {
                 role: "user",
                 content: `
-                    You are a mechanic invoice assistant.
+                    You are a mechanic service advisor.
 
                     Respond ONLY with valid JSON.
 
                     Schema:
                     {
-                    "majorCostItem": string,
-                    "customerFriendlyExplanation": string
+                    "summary": string,
+                    "recommendedFollowUp": boolean,
+                    "followUpReason": string,
+                    "priority": "Low" | "Medium" | "High"
                     }
 
-                    Invoice:
+                    Customer Data:
                     ${JSON.stringify(summary)}
                 `
             }
@@ -119,12 +123,11 @@ export async function explainCustomerSummary(summary) {
 
     const parsed = JSON.parse(response.message.content);
 
-    const result =
-        customerSummarySchema.safeParse(parsed);
+    const result = CustomerSummaryOutputSchema.safeParse(parsed);
 
     if (!result.success) {
-        console.log("Error details(explainInvoice-ai.service.js):", result);
-        throw new Error("Invalid invoice explanation", result.error);
+        console.log("Error details(explainCustomerSummary-ai.service.js):", result);
+        throw new Error("Invalid customer summary", result.error);
     }
 
     return result.data;
